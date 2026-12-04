@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verano en Jaca 2026 · Guía familiar</title>
+<title>Jaca en familia · Guía de planes</title>
 <meta name="theme-color" content="#153528">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -26,6 +26,10 @@
   --agua:#1F8A94;
   --paseo:#5B7C1F;
   --animal:#B5651D;
+  --nieve:#2F6FA3;
+  --trineo:#5A4FA0;
+  --techo:#7A5C3E;
+  --navidad:#B23A3A;
   --eventos:#7A4E8C;
   --card:#FFFFFF;
   --line:#D8DED6;
@@ -100,6 +104,20 @@ h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(
 .itin ol{padding-left:20px;font-size:.93rem}
 .itin li{margin-bottom:6px}
 
+/* ---------- TEMPORADA ---------- */
+body.season-invierno [data-season="verano"]{display:none!important}
+body:not(.season-invierno) [data-season="invierno"]{display:none!important}
+.seasonbar{display:inline-flex;margin-top:18px;border:1.5px solid rgba(242,245,239,.45);border-radius:999px;overflow:hidden}
+.seasonbtn{font-family:'Instrument Sans',sans-serif;font-size:.92rem;font-weight:600;padding:9px 18px;border:none;background:transparent;color:#F2F5EF;cursor:pointer}
+.seasonbtn.active{background:#F2F5EF;color:var(--pine-deep)}
+body.season-invierno header.hero{background:#14304A}
+body.season-invierno header.hero svg.contours g{stroke:#3C6A8E}
+body.season-invierno h1 em,body.season-invierno .hero-meta{color:#A9D3F0}
+.tipgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+@media(min-width:680px){.tipgrid{grid-template-columns:1fr 1fr}}
+.tip{background:#fff;border:1px solid var(--line);border-left:5px solid var(--nieve);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.tip b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;margin-bottom:3px;color:var(--ink)}
+
 footer{background:var(--pine-deep);color:#B9C9BD;text-align:center;padding:30px 20px 40px;font-size:.82rem;margin-top:40px}
 footer .blaze{margin-bottom:12px;width:34px}
 footer .blaze span{height:7px}
@@ -110,9 +128,9 @@ section.cat.allhidden .empty-msg{display:block}
 .modebar{display:flex;gap:0;margin-bottom:14px;border:1.5px solid var(--pine);border-radius:999px;overflow:hidden;width:fit-content}
 .modebtn{font-family:'Instrument Sans',sans-serif;font-size:.9rem;font-weight:600;padding:9px 18px;border:none;background:#fff;color:var(--pine);cursor:pointer}
 .modebtn.active{background:var(--pine);color:#fff}
-#planes{display:none}
-body.mode-planes #planes{display:block}
-body.mode-planes section.cat:not(#planes){display:none}
+.planes-sec{display:none}
+body.mode-planes .planes-sec{display:block}
+body.mode-planes section.cat:not(.planes-sec){display:none}
 body.mode-planes nav.cats{display:none}
 .plan{border-top-width:5px}
 .tl{list-style:none;margin:12px 0 12px}
@@ -161,8 +179,8 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 .tag.stop{background:#F7E2DD;color:#9A3418}
 .tag.go{background:#E4EFE6;color:#1E4D3B}
 .mapbox summary{padding:12px 16px;font-weight:600;cursor:pointer;color:var(--pine);list-style-position:inside}
-#map{height:420px}
-@media(max-width:600px){#map{height:340px}}
+#map,#map-inv{height:420px}
+@media(max-width:600px){#map,#map-inv{height:340px}}
 .leaflet-popup-content{font-family:'Instrument Sans',sans-serif}
 .leaflet-popup-content a{font-weight:600}
 </style>
@@ -182,25 +200,33 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </svg>
 <div class="hero-inner">
 <span class="blaze" aria-hidden="true"><span class="w"></span><span class="r"></span></span>
-<h1>Verano en Jaca <em>2026</em></h1>
-<p class="hero-sub">Guía familiar de planes a menos de 1h30 en coche. Trenes de montaña, ibones, castillos, cuevas y escapadas a Francia, con niños de 1 a 6 años.</p>
-<p class="hero-meta">Base: Jaca · 27 jul a 30 ago · Pirineo aragonés y bearnés</p>
+<h1><span data-season="verano">Verano en Jaca <em>2026</em></span><span data-season="invierno">Invierno en Jaca <em>2026-27</em></span></h1>
+<p class="hero-sub" data-season="verano">Guía familiar de planes a menos de 1h30 en coche. Trenes de montaña, ibones, castillos, cuevas y escapadas a Francia, con niños de 1 a 6 años.</p>
+<p class="hero-sub" data-season="invierno">Nieve a media hora, trineos, perros de trineo, pista de hielo y la Navidad de Jaca. Pensado para peques de 3 a 6 años y un bebé a cuestas.</p>
+<p class="hero-meta" data-season="verano">Base: Jaca · 27 jul a 30 ago · Pirineo aragonés y bearnés</p>
+<p class="hero-meta" data-season="invierno">Base: Jaca · Puente de diciembre y Navidad · Pirineo aragonés y bearnés</p>
+<div class="seasonbar" role="group" aria-label="Temporada"><button class="seasonbtn" data-to="verano">☀️ Verano</button><button class="seasonbtn" data-to="invierno">❄️ Invierno</button></div>
 </div>
 </header>
 
-<div class="wrap"><div class="notice"><strong>Antes de salir:</strong> precios y horarios son orientativos para el verano de 2026. Confirmad siempre en la web oficial y reservad con antelación los trenes turísticos, sobre todo el de Artouste.</div></div>
+<div class="wrap"><div class="notice" data-season="invierno"><strong>Antes de subir:</strong> las estaciones abren según la nieve y el tiempo. Mirad cada mañana el parte de nieve y el estado de la N-330 y la A-136, llevad cadenas, y reservad clases y parking con días de antelación en el puente y en Navidad.</div><div class="notice" data-season="verano"><strong>Antes de salir:</strong> precios y horarios son orientativos para el verano de 2026. Confirmad siempre en la web oficial y reservad con antelación los trenes turísticos, sobre todo el de Artouste.</div></div>
 
 <nav class="cats" aria-label="Categorías">
 <div class="row">
-<a href="#trenes"><span class="dot" style="background:var(--tren)"></span>Trenes y remontes</a>
-<a href="#natura"><span class="dot" style="background:var(--natura)"></span>Naturaleza</a>
-<a href="#cultura"><span class="dot" style="background:var(--cultura)"></span>Cultura y pueblos</a>
-<a href="#francia"><span class="dot" style="background:var(--francia)"></span>Francia</a>
-<a href="#agua"><span class="dot" style="background:var(--agua)"></span>Agua</a>
-<a href="#paseos"><span class="dot" style="background:var(--paseo)"></span>Paseos y bici</a>
-<a href="#animales"><span class="dot" style="background:var(--animal)"></span>Animales y ponis</a>
-<a href="#eventos"><span class="dot" style="background:var(--eventos)"></span>Eventos y avisos</a>
-<a href="#visitas"><span class="dot" style="background:var(--sun)"></span>Con cada visita</a>
+<a data-season="invierno" href="#nieve"><span class="dot" style="background:var(--nieve)"></span>Nieve y esquí</a>
+<a data-season="invierno" href="#trineo"><span class="dot" style="background:var(--trineo)"></span>Trineos y perros</a>
+<a data-season="invierno" href="#techo"><span class="dot" style="background:var(--techo)"></span>Bajo techo</a>
+<a data-season="invierno" href="#navidad"><span class="dot" style="background:var(--navidad)"></span>Navidad y Reyes</a>
+<a data-season="invierno" href="#consejos"><span class="dot" style="background:var(--sun)"></span>Nieve con peques</a>
+<a data-season="verano" href="#trenes"><span class="dot" style="background:var(--tren)"></span>Trenes y remontes</a>
+<a data-season="verano" href="#natura"><span class="dot" style="background:var(--natura)"></span>Naturaleza</a>
+<a data-season="verano" href="#cultura"><span class="dot" style="background:var(--cultura)"></span>Cultura y pueblos</a>
+<a data-season="verano" href="#francia"><span class="dot" style="background:var(--francia)"></span>Francia</a>
+<a data-season="verano" href="#agua"><span class="dot" style="background:var(--agua)"></span>Agua</a>
+<a data-season="verano" href="#paseos"><span class="dot" style="background:var(--paseo)"></span>Paseos y bici</a>
+<a data-season="verano" href="#animales"><span class="dot" style="background:var(--animal)"></span>Animales y ponis</a>
+<a data-season="verano" href="#eventos"><span class="dot" style="background:var(--eventos)"></span>Eventos y avisos</a>
+<a data-season="verano" href="#visitas"><span class="dot" style="background:var(--sun)"></span>Con cada visita</a>
 </div>
 </nav>
 
@@ -215,7 +241,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 <p>Filtrar por edades del grupo</p>
 <div class="btns" role="group" aria-label="Filtro por edad">
 <button class="agebtn active" data-age="all">Todos los planes</button>
-<button class="agebtn" data-age="1">Con la peque de 1 año</button>
+<button class="agebtn" data-age="1">Con bebés y peques de 1 año</button>
 <button class="agebtn" data-age="3">Con 3 y 4 años</button>
 <button class="agebtn" data-age="5">Con 5 y 6 años</button>
 </div>
@@ -223,19 +249,369 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 <p>¿Qué día hace hoy?</p>
 <div class="btns" role="group" aria-label="Filtro según el día">
 <button class="moodbtn active" data-mood="all">Cualquiera</button>
-<button class="moodbtn" data-mood="calor">☀️ Mucho calor</button>
-<button class="moodbtn" data-mood="tormenta">⛈️ Amenaza tormenta</button>
-<button class="moodbtn" data-mood="perfecto">🌤️ Día perfecto</button>
+<button class="moodbtn" data-season="verano" data-mood="calor">☀️ Mucho calor</button>
+<button class="moodbtn" data-season="verano" data-mood="tormenta">⛈️ Amenaza tormenta</button>
+<button class="moodbtn" data-season="verano" data-mood="perfecto">🌤️ Día perfecto</button>
+<button class="moodbtn" data-season="invierno" data-mood="nieve">❄️ Nieve y sol</button>
+<button class="moodbtn" data-season="invierno" data-mood="mal">🌨️ Ventisca, lluvia o mucho frío</button>
 <button class="moodbtn" data-mood="cansados">🔋 Estamos cansados</button>
 </div>
-<p class="hint">Con tormenta, además de Canfranc: Ciudadela, Museo de Miniaturas o cueva de las Güixas, en el modo actividades.</p>
+<p class="hint" data-season="invierno">Con ventisca, en el modo actividades tenéis también la sección Bajo techo: pista de hielo, piscina climatizada, Ciudadela y museos.</p>
+<p class="hint" data-season="verano">Con tormenta, además de Canfranc: Ciudadela, Museo de Miniaturas o cueva de las Güixas, en el modo actividades.</p>
 </div>
 </div>
 
 <main class="wrap">
 
+<!-- ============================================================ -->
+<!-- ===================== INVIERNO 2026-27 ===================== -->
+<!-- ============================================================ -->
+
+<!-- ============ PLANES DE DIA DE INVIERNO ============ -->
+<section class="cat planes-sec" id="planes-invierno" data-season="invierno">
+<div class="cat-head">
+<span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--nieve)"></span></span>
+<h2>Planes de día de invierno</h2>
+</div>
+<p class="cat-sub">Nieve por la mañana, comida caliente a las 13:00-13:30 y en casa antes de que oscurezca, hacia las 17:30. Con un bebé a cuestas, mejor un plan corto que salga bien que un día entero de frío.</p>
+<details class="mapbox" id="mapbox-inv">
+<summary>🗺 Ver los planes de invierno en el mapa</summary>
+<div id="map-inv" role="application" aria-label="Mapa de los planes de invierno"></div>
+</details>
+<p class="empty-msg">Ningún plan encaja con el filtro elegido.</p>
+<div class="plans-grid">
+
+<article class="card plan" style="--accent:var(--nieve)" data-ages="1,3,5">
+<span class="star">★ Probado</span>
+<h3>Día de esquí en Astún: clase y nieve</h3>
+<div class="meta"><span class="chip">🚗 30 min por la N-330</span><span class="chip">Abierta desde el 4 de diciembre</span><span class="chip">Día de nieve</span></div>
+<ul class="tl">
+<li><b>9:00</b> Salida de Jaca con el parking de Astún reservado (desde 5 €)</li>
+<li><b>9:40</b> Forfait y material; el mayor a su clase particular, reservada con días de antelación</li>
+<li><b>10:00</b> Los peques, a jugar en la nieve llana de la base, o al jardín de nieve (de 1 a 6 años, medio día de 9:00 a 12:30)</li>
+<li><b>11:00</b> Zona de trineos, que abre de 11:00 a 16:00; el de 3 años, en trineo doble con un adulto</li>
+<li><b>13:00</b> Comida</li>
+<li><b>15:00</b> Recoger y vuelta a Jaca con luz</li>
+</ul>
+<div class="food"><strong>Dónde comer:</strong> en las cafeterías de la propia estación para no perder tiempo, o bocadillos calientes en el coche. Variante: comida de vuelta en Villanúa, en La Estrella (974 37 80 03); confirmad su horario de invierno. Merienda en Jaca: La Imperial o Echeto.</div>
+<div class="extra"><strong>Variantes:</strong> Candanchú está a cinco minutos, con la Pista Grande para aprender y el tubbing nuevo. Con la bebé, turnos: uno con ella a cubierto en la cafetería y otro en la nieve con los mayores. Entre semana hay bus de Astún a Jaca.</div>
+</article>
+
+<article class="card plan" style="--accent:var(--nieve)" data-ages="1,3,5">
+<span class="star">★ Este puente</span>
+<h3>Nieve sin esquís: telecabina de Panticosa</h3>
+<div class="meta"><span class="chip">🚗 45 min por trayecto</span><span class="chip">🎟 Bono de paseo en taquilla</span><span class="chip">Ritmo tranquilo</span></div>
+<ul class="tl">
+<li><b>9:45</b> Salida de Jaca hacia el valle de Tena</li>
+<li><b>10:45</b> Telecabina con el bono de paseo hasta Petrosos, a 1.900 m</li>
+<li><b>11:00</b> Muñecos, guerra de bolas y trineo en las zonas habilitadas; iglús y toboganes de donut cuando el Petrosos Park está en marcha</li>
+<li><b>13:00</b> Comida arriba en Petrosos o abajo en el pueblo</li>
+<li><b>15:30</b> Bajada y vuelta a casa</li>
+</ul>
+<div class="food"><strong>Dónde comer:</strong> arriba, en el restaurante Petrosos, con terraza. Abajo, Casa Belío, El Ciervo o La Ripera (974 487 095); confirmad que abren ese día.</div>
+<div class="extra"><strong>Ojo esta semana:</strong> Formigal ha aplazado la apertura del esquí, pero del 5 al 8 de diciembre abren la telecabina de Panticosa y una zona de Anayet sin esquí. Arriba sale un circuito de raquetas de unos 2,5 km, para el mayor con un adulto. El jardín de nieve de Panticosa admite desde 2 años.</div>
+</article>
+
+<article class="card plan" style="--accent:var(--nieve)" data-ages="1,3,5">
+<span class="star">★ Con bebé</span>
+<h3>Trineo y raquetas en Le Somport (Francia)</h3>
+<div class="meta"><span class="chip">🚗 35 min, pasado el puerto</span><span class="chip">💶 Trineo 2 €, raquetas 5,50 €</span><span class="chip">El más tranquilo</span></div>
+<ul class="tl">
+<li><b>9:45</b> Salida de Jaca por la N-330, con cadenas en el coche</li>
+<li><b>10:30</b> Espacio nórdico: pase de trineo de 2 €, que incluye sala y aseos; alquilan trineos</li>
+<li><b>11:30</b> Paseo corto con raquetas para el mayor; la bebé en mochila por terreno suave</li>
+<li><b>12:30</b> Comida en el restaurante de montaña del propio edificio: en Francia se come pronto</li>
+<li><b>14:30</b> Vuelta, con parada opcional en Canfranc</li>
+</ul>
+<div class="food"><strong>Dónde comer:</strong> restaurante de montaña del espacio nórdico, o bocadillos en la sala caliente. Variante: Candanchú, cinco minutos más abajo del lado español.</div>
+<div class="extra"><strong>Por qué con bebé:</strong> sin colas de remontes ni pistas empinadas, terreno llano y una sala a mano para cambiar pañales o entrar en calor. Abre del 1 de diciembre al 4 de abril, de 9:00 a 17:00.</div>
+</article>
+
+<article class="card plan" style="--accent:var(--trineo)" data-ages="3,5">
+<span class="star">✨ Novedad</span>
+<h3>Primeros trineos y tubbing en Candanchú</h3>
+<div class="meta"><span class="chip">🚗 30 min</span><span class="chip">Pista Grande</span><span class="chip">Media jornada</span></div>
+<ul class="tl">
+<li><b>9:30</b> Salida de Jaca</li>
+<li><b>10:15</b> Pista Grande: la cinta cubierta de 65 m sube a las dos pistas de tubbing (70 y 80 m) y a la pista de trineos con frenada suave</li>
+<li><b>12:00</b> Si alguno quiere esquís, la Pista Grande es de las mejores zonas para aprender; jardín de nieve de 2 a 7 años</li>
+<li><b>13:00</b> Comida en la estación o de vuelta en Villanúa</li>
+<li><b>15:00</b> En casa a la siesta</li>
+</ul>
+<div class="food"><strong>Dónde comer:</strong> cafeterías de la estación, o La Estrella de Villanúa (974 37 80 03) de camino a casa, confirmando horario.</div>
+<div class="extra"><strong>Antes de ir:</strong> es una instalación nueva de este invierno y no publican precios ni edades todavía; preguntad en la estación antes de prometérselo a los peques. Con la bebé, mochila y ratos cortos.</div>
+</article>
+
+<article class="card plan" style="--accent:var(--trineo)" data-ages="5">
+<h3>Bautismo de perros de trineo (valle de Tena)</h3>
+<div class="meta"><span class="chip">🚗 45-50 min</span><span class="chip">Desde 4 años con un adulto</span><span class="chip">📞 693 69 55 80</span></div>
+<ul class="tl">
+<li><b>9:45</b> Salida hacia el valle de Tena</li>
+<li><b>11:00</b> Bautismo con Tena Park, de unos 30 minutos en circuito cerrado; los niños repiten las órdenes del musher y al final pueden guiar un tramo</li>
+<li><b>11:45</b> Rato para acariciar y jugar con los perros</li>
+<li><b>13:30</b> Comida en Tramacastilla o en Panticosa</li>
+<li><b>15:30</b> Vuelta</li>
+</ul>
+<div class="food"><strong>Dónde comer:</strong> Casa Patro en Tramacastilla (974 48 71 52), si abre en invierno; si no, Panticosa.</div>
+<div class="extra"><strong>Reservad por teléfono</strong> y preguntad dónde se hace ese día, porque depende de la nieve: circuito dentro de la estación de Formigal o ruta de cerca de una hora junto al lago. Casco obligatorio. El de 3 y la bebé miran desde fuera y luego acarician a los perros.</div>
+</article>
+
+<article class="card plan" style="--accent:var(--techo)" data-ages="1,3,5">
+<h3>Día de ventisca en Jaca: Ciudadela y pista de hielo</h3>
+<div class="meta"><span class="chip">🏠 Sin salir de Jaca</span><span class="chip">Todo bajo techo</span><span class="chip">Ritmo tranquilo</span></div>
+<ul class="tl">
+<li><b>10:30</b> Ciudadela: Museo de Miniaturas Militares, unas dos horas; en Navidad, también el belén</li>
+<li><b>12:30</b> Ciervos del foso desde el paseo exterior</li>
+<li><b>13:30</b> Comida en Jaca</li>
+<li><b>15:30</b> Siesta</li>
+<li><b>17:00</b> Sesión pública del Pabellón de Hielo, con trineo de ayuda para el de 3; o piscina climatizada</li>
+</ul>
+<div class="food"><strong>Dónde comer:</strong> El Arrebol, con zona de juegos y terraza acristalada, o Las 3 Ranas; para ir rápido, una pizzería del centro.</div>
+<div class="extra"><strong>Antes de ir:</strong> el Pabellón de Hielo publica sus sesiones mes a mes y fuera de temporada alta abre sobre todo en fin de semana: preguntad el horario del día en la oficina de turismo (plaza San Pedro). Si no hay sesión, la piscina climatizada abre todos los días.</div>
+</article>
+
+<article class="card plan" style="--accent:var(--navidad)" data-ages="1,3,5">
+<h3>Mañana de Navidad en Jaca</h3>
+<div class="meta"><span class="chip">🏠 En Jaca</span><span class="chip">🎄 6 dic a 6 ene</span><span class="chip">Sin coche</span></div>
+<ul class="tl">
+<li><b>11:30</b> Mercado Navideño de la plaza Biscós (de 11:30 a 13:30)</li>
+<li><b>12:15</b> Belén de la Ciudadela, de unas 300 figuras, o el belén gratuito de Cáritas en el Coso</li>
+<li><b>13:30</b> Comida en Jaca</li>
+<li><b>Tarde</b> Desde el 26 de diciembre, Parque Infantil de Navidad en el Pabellón de Hielo</li>
+</ul>
+<div class="food"><strong>Dónde comer:</strong> El Arrebol o Las 3 Ranas. Merienda de chocolate en La Imperial o en Echeto, junto a la catedral.</div>
+<div class="extra"><strong>Fechas clave:</strong> Papá Noel recibe a los niños el 24 de diciembre de 11:00 a 13:30 en el patio del Ayuntamiento, en la calle Mayor. La Cabalgata de Reyes sale el 5 de enero a las 18:30 por las avenidas, con recepción en el Palacio de Congresos.</div>
+</article>
+
+<article class="card plan" style="--accent:var(--techo)" data-ages="3,5">
+<h3>Canfranc y cueva de las Güixas</h3>
+<div class="meta"><span class="chip">🚗 25 min</span><span class="chip">Plan de mal tiempo</span><span class="chip">⚠ Horarios de invierno por confirmar</span></div>
+<ul class="tl">
+<li><b>10:00</b> Salida de Jaca</li>
+<li><b>10:45</b> Visita guiada a la estación de Canfranc, de algo más de una hora, con reserva</li>
+<li><b>12:30</b> Cueva de las Güixas en Villanúa: dentro la temperatura es estable, ni frío ni viento</li>
+<li><b>13:45</b> Comida en Villanúa</li>
+<li><b>15:30</b> Vuelta a casa</li>
+</ul>
+<div class="food"><strong>Dónde comer:</strong> La Estrella de Villanúa (974 37 80 03), con tronas; o Canfranc Estación.</div>
+<div class="extra"><strong>Reservad las dos visitas</strong> con antelación: en invierno hay menos pases y el aforo es limitado. El Expreso de Canfranc no vuelve hasta 2027; el regional de Renfe sí circula.</div>
+</article>
+
+</div>
+</section>
+
+<!-- ============ NIEVE Y ESQUÍ ============ -->
+<section class="cat" id="nieve" data-season="invierno">
+<div class="cat-head">
+<span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--nieve)"></span></span>
+<h2>Estaciones y jardines de nieve</h2>
+</div>
+<p class="cat-sub">Cuatro estaciones a menos de una hora y un espacio nórdico en Francia. Lo que importa a esta edad: zonas llanas para jugar, jardines de nieve y clases cortas.</p>
+<p class="empty-msg">Ningún plan de esta categoría encaja con el filtro elegido.</p>
+<div class="grid">
+
+<article class="card" style="--accent:var(--nieve)" data-ages="1,3,5">
+<span class="star">★ Probado</span>
+<h3>Astún: clase para el mayor, nieve para los peques</h3>
+<div class="meta"><span class="chip">🚗 30 min</span><span class="chip">Abierta desde el 4 de diciembre</span><span class="chip">💶 Forfait infantil 46,50 € online</span><span class="chip">🅿 Parking reservable desde 5 €</span></div>
+<p>La fórmula que funciona: clase particular para el de 6 años y los pequeños jugando en la nieve con vosotros. Jardín de nieve para niños de 1 a 6 años, de 9:00 a 16:30, por día completo o medio día (9:00-12:30 o 13:00-16:30), con un máximo de 30 niños: el bono no garantiza plaza. Zona de trineos acotada de 11:00 a 16:00. Paquetes de forfait, clases y material desde 62 € al día.</p>
+<p class="baby">La bebé de 10 meses aún no entra en el jardín, que es desde 1 año: mochila portabebés y ratos cortos al aire libre.</p>
+<a class="go" href="https://www.astun.com/" target="_blank" rel="noopener">Web oficial →</a>
+</article>
+
+<article class="card" style="--accent:var(--nieve)" data-ages="3,5">
+<h3>Candanchú: Pista Grande y jardín nórdico</h3>
+<div class="meta"><span class="chip">🚗 30 min</span><span class="chip">Abierta desde el 4 de diciembre</span><span class="chip">✨ Tubbing nuevo</span></div>
+<p>Jardín de nieve en una cabaña de estilo nórdico para niños de 2 a 7 años, en un recinto vallado de hasta 40 niños. La Pista Grande es de las mejores zonas para aprender, y este invierno estrena dos pistas de tubbing y una de trineos con cinta cubierta.</p>
+<p class="baby">Para la bebé, solo ratos en mochila; el jardín es desde 2 años.</p>
+<a class="go" href="https://www.candanchu.com/" target="_blank" rel="noopener">Web oficial →</a>
+</article>
+
+<article class="card" style="--accent:var(--nieve)" data-ages="1,3,5">
+<span class="star">★ Desde 4 meses</span>
+<h3>Formigal: jardín de nieve de Anayet</h3>
+<div class="meta"><span class="chip">🚗 50 min</span><span class="chip">⚠ Apertura del esquí aplazada</span><span class="chip">📅 Reservar online</span></div>
+<p>Junto al parking de Anayet, a 1.740 m: acepta bebés desde 4 meses, con zona interior de pintura, música y cuentos, y zona exterior con cinta propia para los mayores de 3. No es escuela de esquí; las clases, mejor a partir de 4 o 5 años. En el valle del Portalet, NieveAventura tiene zona de juego para menores de 12 con trineos, túneles, carrusel de nieve e iglús.</p>
+<p class="baby">El único jardín de nieve de la zona donde podría quedarse la bebé de 10 meses. Plazas limitadas.</p>
+<a class="go" href="https://www.formigal-panticosa.com/" target="_blank" rel="noopener">Web oficial Aramón →</a>
+</article>
+
+<article class="card" style="--accent:var(--nieve)" data-ages="1,3,5">
+<h3>Panticosa: telecabina y Petrosos sin esquís</h3>
+<div class="meta"><span class="chip">🚗 45 min</span><span class="chip">Abre del 5 al 8 dic sin esquí</span><span class="chip">🎟 Bono de paseo en taquilla</span></div>
+<p>La telecabina sube a la cota 1.900 también para quien no esquía. Arriba, el Petrosos Park, pensado para familias que no esquían: zona segura de juego en la nieve, pistas de trineo, toboganes de donut y poblado de iglús cuando funciona la temporada. Circuito de raquetas de unos 2,5 km desde Petrosos y jardín de nieve desde 2 años.</p>
+<p class="baby">Cabina cómoda con la bebé en brazos o en mochila; arriba hay restaurante y terraza.</p>
+<a class="go" href="https://www.formigal-panticosa.com/" target="_blank" rel="noopener">Web oficial Aramón →</a>
+</article>
+
+<article class="card" style="--accent:var(--nieve)" data-ages="1,3,5">
+<h3>Le Somport: espacio nórdico en Francia</h3>
+<div class="meta"><span class="chip">🚗 35 min</span><span class="chip">📅 1 dic a 4 abr, 9:00-17:00</span><span class="chip">💶 Fondo 12 € adulto, 8 € de 6 a 15</span><span class="chip">📞 +33 5 59 36 00 21</span></div>
+<p>Justo pasado el puerto, en el Parque Nacional de los Pirineos. Esquí de fondo, raquetas (5,50 € más 1 €) y zona de trineo con pase de 2 €. Edificio renovado con restaurante de montaña, zonas de juego infantil y alquiler de esquís, raquetas y trineos. Para los adultos, sauna y jacuzzi.</p>
+<p class="baby">Terreno suave y sin remontes: el sitio más relajado para ir con bebé.</p>
+<a class="go" href="https://www.lesomport.com/" target="_blank" rel="noopener">Web oficial →</a>
+</article>
+
+</div>
+</section>
+
+<!-- ============ TRINEOS, RAQUETAS Y PERROS ============ -->
+<section class="cat" id="trineo" data-season="invierno">
+<div class="cat-head">
+<span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--trineo)"></span></span>
+<h2>Trineos, raquetas y perros</h2>
+</div>
+<p class="cat-sub">Lo que más risas da sin necesidad de esquiar. Siempre en zonas habilitadas: en las pistas de esquí el trineo está prohibido y es peligroso.</p>
+<p class="empty-msg">Ningún plan de esta categoría encaja con el filtro elegido.</p>
+<div class="grid">
+
+<article class="card" style="--accent:var(--trineo)" data-ages="3,5">
+<h3>Zona de trineos de Astún</h3>
+<div class="meta"><span class="chip">🕚 11:00-16:00</span><span class="chip">Solo trineos de la estación</span><span class="chip">Menos de 1,20 m: con adulto</span></div>
+<p>Zona acotada a la que se sube en cinta. Los niños de menos de 1,20 m bajan en trineo doble con un adulto, que también paga su pulsera. Casco recomendado. No se pueden usar trineos propios ni tirarse fuera de la zona.</p>
+<p class="baby">La bebé no; uno se queda con ella en la nieve llana mientras el otro baja con los mayores.</p>
+<a class="go" href="https://www.astun.com/" target="_blank" rel="noopener">Web oficial →</a>
+</article>
+
+<article class="card" style="--accent:var(--trineo)" data-ages="3,5">
+<span class="star">✨ Novedad</span>
+<h3>Tubbing y trineos en Candanchú</h3>
+<div class="meta"><span class="chip">Pista Grande</span><span class="chip">Dos pistas de 70 y 80 m</span><span class="chip">💶 Precio por confirmar</span></div>
+<p>Instalación nueva de este invierno, pensada para los más pequeños: dos pistas de tubbing con superficie que sirve también sin nieve, una pista de trineos ancha con zona de frenada suavizada y una cinta cubierta de 65 m para subir.</p>
+<p class="baby">Preguntad edades y precio en la estación: aún no están publicados.</p>
+<a class="go" href="https://www.candanchu.com/" target="_blank" rel="noopener">Web oficial →</a>
+</article>
+
+<article class="card" style="--accent:var(--trineo)" data-ages="1,3,5">
+<h3>Trineo en Le Somport</h3>
+<div class="meta"><span class="chip">🚗 35 min</span><span class="chip">💶 Pase de 2 €</span><span class="chip">Alquilan trineos</span></div>
+<p>El pase de trineo del espacio nórdico cuesta 2 € e incluye la sala y los aseos, algo que con niños pequeños vale oro. Ambiente tranquilo, sin el bullicio de una estación alpina.</p>
+<p class="baby">Con la bebé, en brazos o en mochila mientras los mayores se tiran.</p>
+<a class="go" href="https://www.lesomport.com/" target="_blank" rel="noopener">Web oficial →</a>
+</article>
+
+<article class="card" style="--accent:var(--trineo)" data-ages="5">
+<h3>Perros de trineo con Tena Park</h3>
+<div class="meta"><span class="chip">🚗 45-50 min</span><span class="chip">⏱ Bautismo de unos 30 min</span><span class="chip">Desde 4 años con adulto</span><span class="chip">📞 693 69 55 80</span></div>
+<p>Empresa de Tramacastilla de Tena. Bautismo en circuito cerrado dentro de la estación de Formigal y paseos de cerca de una hora. Los niños repiten las órdenes del musher, ayudan a guiar y al final llevan el trineo un tramo delante de él; después, a acariciar a los perros. Casco para todos.</p>
+<p class="baby">El de 3 años y la bebé no montan, pero disfrutan viendo y tocando a los perros.</p>
+<a class="go" href="http://www.tenapark.com/" target="_blank" rel="noopener">Tena Park →</a>
+</article>
+
+<article class="card" style="--accent:var(--trineo)" data-ages="5">
+<h3>Raquetas fáciles para el mayor</h3>
+<div class="meta"><span class="chip">Petrosos: circuito de 2,5 km</span><span class="chip">Le Somport: 5,50 €</span></div>
+<p>Dos sitios señalizados y sin riesgo: el circuito de unos 2,5 km que sale de Petrosos, en lo alto de la telecabina de Panticosa, y los itinerarios del espacio nórdico de Le Somport, con alquiler allí mismo. Con 6 años, mejor un trozo corto y volver con ganas.</p>
+<p class="baby">Fuera de circuitos señalizados, solo con guía: hay riesgo de aludes.</p>
+<a class="go" href="https://www.lesomport.com/" target="_blank" rel="noopener">Le Somport →</a>
+</article>
+
+</div>
+</section>
+
+<!-- ============ BAJO TECHO ============ -->
+<section class="cat" id="techo" data-season="invierno">
+<div class="cat-head">
+<span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--techo)"></span></span>
+<h2>Bajo techo y días de ventisca</h2>
+</div>
+<p class="cat-sub">Para cuando nieva de lado, llueve o el mercurio no sube de cero. Casi todo en Jaca mismo.</p>
+<p class="empty-msg">Ningún plan de esta categoría encaja con el filtro elegido.</p>
+<div class="grid">
+
+<article class="card" style="--accent:var(--techo)" data-ages="3,5">
+<span class="star">★ Favorito</span>
+<h3>Pabellón de Hielo de Jaca</h3>
+<div class="meta"><span class="chip">🏠 Avenida Perimetral</span><span class="chip">💶 De 5 a 14 años 6,30 € con patines (7,30 € en finde)</span><span class="chip">Adulto 8,30 € con patines</span><span class="chip">🛷 Trineo de ayuda 3,20 € la media hora</span></div>
+<p>Pista cubierta de verdad, la de los partidos de hockey. Los menores de 5 años no pagan entrada, solo los patines, y los menores de 12 entran con un adulto. El trineo de ayuda es la clave para que el de 3 años disfrute. Las sesiones públicas siguen un calendario mensual: preguntad el del día en la oficina de turismo. Guantes y manga larga.</p>
+<p class="baby">Cierra el 24, 25 y 31 de diciembre. Desde el 26 de diciembre acoge el Parque Infantil de Navidad.</p>
+<a class="go" href="https://www.jaca.es/" target="_blank" rel="noopener">Ayuntamiento de Jaca →</a>
+</article>
+
+<article class="card" style="--accent:var(--techo)" data-ages="1,3,5">
+<h3>Piscina climatizada de Jaca</h3>
+<div class="meta"><span class="chip">🏠 Calle Olimpia</span><span class="chip">Abre todos los días</span><span class="chip">💶 De 5 a 14 años 3,20 €</span><span class="chip">Gorro obligatorio</span></div>
+<p>El comodín de cualquier tarde de invierno: complejo deportivo municipal con piscina cubierta. Llevad gorro para todos, incluida la bebé, y algo de abrigo para la salida.</p>
+<p class="baby">Consultad horarios de baño libre y si hay vaso de chapoteo antes de ir.</p>
+<a class="go" href="https://www.jaca.es/" target="_blank" rel="noopener">Ayuntamiento de Jaca →</a>
+</article>
+
+<article class="card" style="--accent:var(--techo)" data-ages="1,3,5">
+<h3>Ciudadela, belén y Museo de Miniaturas</h3>
+<div class="meta"><span class="chip">🏠 En Jaca</span><span class="chip">🕥 10:30-13:30 y 15:30-19:00</span><span class="chip">💶 9 €, guiada 11 €; gratis menores de 6</span><span class="chip">⚠ Cierra 24, 25, 31 dic y 1 ene</span></div>
+<p>El Museo de Miniaturas Militares, con 32.000 figuras, da para unas dos horas bajo techo. Pequevisitas autoguiadas para niños por 2 € más. En Navidad, belén de unas 300 figuras dentro, incluido en la entrada. Los ciervos del foso se ven gratis desde el paseo exterior. El 8 de diciembre abre solo por la tarde.</p>
+<p class="baby">Interior cómodo con carrito en buena parte del recorrido.</p>
+<a class="go" href="https://ciudadeladejaca.es/" target="_blank" rel="noopener">Web oficial →</a>
+</article>
+
+<article class="card" style="--accent:var(--techo)" data-ages="3,5">
+<h3>Catedral y Museo Diocesano</h3>
+<div class="meta"><span class="chip">🏠 En Jaca</span><span class="chip">Catedral gratis</span><span class="chip">💶 Museo 6 €, niños 3 €</span><span class="chip">Cierra lunes; domingo solo mañana</span></div>
+<p>Pinturas murales románicas rescatadas de iglesias del Pirineo: para los mayores, buscar animales y monstruos en las paredes es un juego. Martes a sábado de 10:00 a 13:30 y de 16:00 a 19:00. La subida a la torre es solo guiada y no es para vértigo ni para carritos.</p>
+<p class="baby">Visita corta; con la bebé, en mochila.</p>
+<a class="go" href="https://www.jaca.es/" target="_blank" rel="noopener">Ayuntamiento de Jaca →</a>
+</article>
+
+<article class="card" style="--accent:var(--techo)" data-ages="3,5">
+<h3>Cueva de las Güixas en invierno</h3>
+<div class="meta"><span class="chip">🚗 15 min</span><span class="chip">Visitas guiadas todo el año</span><span class="chip">⚠ Horario de invierno por confirmar</span></div>
+<p>La cueva de las brujas de Villanúa: una hora larga de visita guiada con leyendas, estalactitas y murciélagos. Dentro no hay viento ni nieve, así que es un plan estupendo cuando fuera apetece poco. En invierno hay menos pases: reservad.</p>
+<p class="baby">Sin carrito por las escaleras; la bebé, en mochila.</p>
+<a class="go" href="https://turismovillanua.es/que-hacer-en-villanua/cueva-de-las-guixas/" target="_blank" rel="noopener">Reservas →</a>
+</article>
+
+<article class="card" style="--accent:var(--techo)" data-ages="1,3,5">
+<h3>Estación de Canfranc en invierno</h3>
+<div class="meta"><span class="chip">🚗 25 min</span><span class="chip">Visita de algo más de 1 h</span><span class="chip">📅 Aforo limitado, reservar</span></div>
+<p>Con nieve, la estación luce todavía más. La visita guiada recorre el exterior y cruza el vestíbulo. El Expreso de Canfranc no vuelve hasta 2027, pero el regional de Renfe circula todo el año: ir en tren desde Jaca es parte de la aventura.</p>
+<p class="baby">Explanada llana con carrito; el vestíbulo tiene algún escalón.</p>
+<a class="go" href="https://www.canfranc.es/" target="_blank" rel="noopener">Visitas y reservas →</a>
+</article>
+
+</div>
+</section>
+
+<!-- ============ NAVIDAD Y REYES ============ -->
+<section class="cat" id="navidad" data-season="invierno">
+<div class="cat-head">
+<span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--navidad)"></span></span>
+<h2>Navidad, Reyes y puente de diciembre</h2>
+</div>
+<p class="cat-sub">Programa de Jaca y alrededores para el puente de la Constitución y las fiestas de 2026-27.</p>
+<div class="yearly"><strong>⚠ Contenido a revisar cada año.</strong> Fechas y horarios de la Navidad 2026-27. Para el invierno siguiente hay que actualizar esta sección entera.</div>
+<ul class="warnlist">
+<li style="border-left-color:var(--navidad)"><strong>Puente de diciembre:</strong> Mercado Solidario en la plaza Biscós del 4 al 6 de diciembre, y Mercado Navideño el 6, 7 y 8. Formigal aplaza el esquí, pero del 5 al 8 abre sin esquí la telecabina de Panticosa y una zona de Anayet. La Ciudadela, el 8 de diciembre, solo por la tarde.</li>
+<li style="border-left-color:var(--navidad)"><strong>Mercado Navideño de la plaza Biscós:</strong> 6, 7, 8, 11, 12 y 13 de diciembre, y a diario del 19 de diciembre al 6 de enero, de 11:30 a 13:30 y de 17:30 a 20:30. Cierra las tardes del 24 y 25 de diciembre y del 1 de enero.</li>
+<li style="border-left-color:var(--navidad)"><strong>Belenes:</strong> el de la Ciudadela, de unas 300 figuras, desde el 10 de diciembre e incluido en la entrada; y el de Cáritas en la calle del Coso, 8, gratuito.</li>
+<li style="border-left-color:var(--navidad)"><strong>La Zoca, 23 de diciembre a las 18:00</strong> en la plaza de Ripa: cuento, bendición y música de los Gaiters de Chaca.</li>
+<li style="border-left-color:var(--navidad)"><strong>Papá Noel, 24 de diciembre de 11:00 a 13:30:</strong> recibe a los niños en el patio del Ayuntamiento, en la calle Mayor.</li>
+<li style="border-left-color:var(--navidad)"><strong>Parque Infantil de Navidad:</strong> en el Pabellón de Hielo desde el 26 de diciembre; horario por confirmar.</li>
+<li style="border-left-color:var(--navidad)"><strong>Campanadas infantiles, 30 de diciembre:</strong> hora por confirmar en el programa municipal.</li>
+<li style="border-left-color:var(--navidad)"><strong>Cabalgata de Reyes, 5 de enero de 2027 a las 18:30:</strong> sale de la avenida Regimiento de Galicia, sigue por la avenida Juan XXIII y termina con recepción en el Palacio de Congresos. Abrigad bien a los peques: a esa hora hiela.</li>
+<li><strong>Cierres a tener en cuenta:</strong> Ciudadela el 24, 25 y 31 de diciembre y el 1 de enero; Pabellón de Hielo el 24, 25 y 31 de diciembre.</li>
+</ul>
+</section>
+
+<!-- ============ CONSEJOS ============ -->
+<section class="cat" id="consejos" data-season="invierno">
+<div class="cat-head">
+<span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--sun)"></span></span>
+<h2>Nieve con peques: lo práctico</h2>
+</div>
+<p class="cat-sub">Lo que evita que un buen día de nieve se tuerza a las once de la mañana.</p>
+<div class="tipgrid">
+<div class="tip"><b>🚗 Carretera</b>La N-330 hacia Astún, Candanchú y Somport y la A-136 hacia Formigal pueden pedir cadenas. Llevadlas siempre, mirad el estado de las carreteras antes de salir y repostad en Jaca.</div>
+<div class="tip"><b>👶 La bebé en la nieve</b>Ratos cortos fuera, protegida del viento, con crema y gafas de sol, y sin estar quieta en una silla de remonte. Tocadle a menudo nuca y manos, y entrad a calentar en cuanto proteste.</div>
+<div class="tip"><b>📅 Reservar en puente y Navidad</b>Clases particulares, jardines de nieve (plazas limitadas) y parking de Astún, con días de antelación. Las visitas de Canfranc y Güixas, también.</div>
+<div class="tip"><b>🕔 Horario de invierno</b>Los remontes cierran hacia las 16:30-17:00 y anochece sobre las 17:30. La regla: nieve por la mañana, comida a las 13:00 y a casa con luz.</div>
+<div class="tip"><b>🧤 Mochila de recambio</b>Guantes y calcetines secos para todos, una muda completa para los pequeños, termo con algo caliente y algo de picar. El guante mojado acaba más días de nieve que el frío.</div>
+<div class="tip"><b>🛷 Trineo con cabeza</b>Solo en zonas habilitadas, nunca en las pistas de esquí ni junto a la carretera. Casco para los niños, y trineo doble con un adulto para los que miden menos de 1,20 m.</div>
+</div>
+</section>
+
+
 <!-- ============ PLANES DE DIA ============ -->
-<section class="cat" id="planes">
+<section class="cat planes-sec" id="planes" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--sun)"></span></span>
 <h2>Planes de día completos</h2>
@@ -490,7 +866,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ TRENES ============ -->
-<section class="cat" id="trenes">
+<section class="cat" id="trenes" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--tren)"></span></span>
 <h2>Trenes y remontes</h2>
@@ -546,7 +922,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ NATURALEZA ============ -->
-<section class="cat" id="natura">
+<section class="cat" id="natura" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--natura)"></span></span>
 <h2>Naturaleza y excursiones suaves</h2>
@@ -592,7 +968,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ CULTURA ============ -->
-<section class="cat" id="cultura">
+<section class="cat" id="cultura" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--cultura)"></span></span>
 <h2>Cultura y pueblos</h2>
@@ -663,7 +1039,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ FRANCIA ============ -->
-<section class="cat" id="francia">
+<section class="cat" id="francia" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--francia)"></span></span>
 <h2>Al otro lado: Francia</h2>
@@ -768,7 +1144,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ AGUA ============ -->
-<section class="cat" id="agua">
+<section class="cat" id="agua" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--agua)"></span></span>
 <h2>Agua y tardes de calor</h2>
@@ -857,7 +1233,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ PASEOS Y BICI ============ -->
-<section class="cat" id="paseos">
+<section class="cat" id="paseos" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--paseo)"></span></span>
 <h2>Paseos fáciles, senderos accesibles y bici</h2>
@@ -919,7 +1295,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ ANIMALES Y PONIS ============ -->
-<section class="cat" id="animales">
+<section class="cat" id="animales" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--animal)"></span></span>
 <h2>Animales, ponis y actividades organizadas</h2>
@@ -990,7 +1366,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ EVENTOS ============ -->
-<section class="cat" id="eventos">
+<section class="cat" id="eventos" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--eventos)"></span></span>
 <h2>Eventos en vuestras fechas y avisos</h2>
@@ -1027,7 +1403,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 </section>
 
 <!-- ============ VISITAS ============ -->
-<section class="cat" id="visitas">
+<section class="cat" id="visitas" data-season="verano">
 <div class="cat-head">
 <span class="cat-blaze" aria-hidden="true"><span class="w"></span><span style="background:var(--sun)"></span></span>
 <h2>Qué hacer con cada visita</h2>
@@ -1065,7 +1441,7 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
 
 <footer>
 <span class="blaze" aria-hidden="true" style="display:inline-flex;flex-direction:column;border-radius:2px;overflow:hidden"><span class="w" style="background:#F2F5EF"></span><span class="r" style="background:var(--tren)"></span></span>
-<p>Guía familiar del verano 2026 · Base en Jaca, del 27 de julio al 30 de agosto.<br>Precios y horarios orientativos: confirmad siempre en las webs oficiales enlazadas.</p>
+<p><span data-season="verano">Guía familiar del verano 2026 · Base en Jaca, del 27 de julio al 30 de agosto.</span><span data-season="invierno">Guía familiar del invierno 2026-27 · Base en Jaca, puente de diciembre y Navidad.</span><br>Precios y horarios orientativos: confirmad siempre en las webs oficiales enlazadas.</p>
 </footer>
 
 <script>
@@ -1093,7 +1469,16 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
     'dia-tranquilo-en-biescas-santa-elena-y-piscina':{m:['perfecto','cansados','calor'],c:[42.664,-0.312]},
     'dia-de-embalse-paseo-de-lanuza':{m:['perfecto','cansados'],c:[42.777,-0.331]},
     'dia-de-ponis-y-badinas-villanovilla-y-villanua':{m:['calor','cansados','perfecto'],c:[42.652,-0.494]},
-    'dia-en-el-valle-del-aspe-lescun-y-vuelta-por-canfranc':{m:['perfecto','calor'],c:[42.925,-0.618]}
+    'dia-en-el-valle-del-aspe-lescun-y-vuelta-por-canfranc':{m:['perfecto','calor'],c:[42.925,-0.618]},
+    /* invierno */
+    'dia-de-esqui-en-astun-clase-y-nieve':{m:['nieve'],c:[42.810,-0.506]},
+    'nieve-sin-esquis-telecabina-de-panticosa':{m:['nieve','cansados'],c:[42.715,-0.281]},
+    'trineo-y-raquetas-en-le-somport-francia':{m:['nieve','cansados'],c:[42.806,-0.536]},
+    'primeros-trineos-y-tubbing-en-candanchu':{m:['nieve'],c:[42.788,-0.528]},
+    'bautismo-de-perros-de-trineo-valle-de-tena':{m:['nieve'],c:[42.734,-0.350]},
+    'dia-de-ventisca-en-jaca-ciudadela-y-pista-de-hielo':{m:['mal','cansados'],c:[42.571,-0.556]},
+    'manana-de-navidad-en-jaca':{m:['mal','cansados','nieve'],c:[42.5705,-0.5492]},
+    'canfranc-y-cueva-de-las-guixas':{m:['mal'],c:[42.751,-0.514]}
   };
 
   function slug(t){
@@ -1195,30 +1580,59 @@ details.mapbox{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px
     });
   });
 
+  /* ---------- temporada ---------- */
+  var seasonBtns=document.querySelectorAll('.seasonbtn');
+  function setSeason(sea,remember){
+    document.body.classList.toggle('season-invierno',sea==='invierno');
+    Array.prototype.forEach.call(seasonBtns,function(b){
+      var on=b.getAttribute('data-to')===sea;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+    });
+    filters.mood='all';
+    moods.forEach(function(x){x.classList.toggle('active',x.getAttribute('data-mood')==='all');});
+    document.title=(sea==='invierno'?'Invierno en Jaca 2026-27':'Verano en Jaca 2026')+' · Guía familiar';
+    if(remember){try{localStorage.setItem('jaca-season',sea);}catch(e){}}
+    applyFilters();
+  }
+  Array.prototype.forEach.call(seasonBtns,function(b){
+    b.addEventListener('click',function(){setSeason(b.getAttribute('data-to'),true);window.scrollTo({top:0});});
+  });
+  var startSeason=null;
+  try{startSeason=localStorage.getItem('jaca-season');}catch(e){}
+  if(startSeason!=='verano'&&startSeason!=='invierno'){
+    var mo=new Date().getMonth();
+    startSeason=(mo>=10||mo<=3)?'invierno':'verano';
+  }
+  setSeason(startSeason,false);
+
   applyFilters();
 
-  /* ---------- mapa ---------- */
-  var mapInit=false;
-  document.getElementById('mapbox').addEventListener('toggle',function(ev){
-    if(!ev.target.open||mapInit||typeof L==='undefined')return;
-    mapInit=true;
-    var map=L.map('map',{scrollWheelZoom:false});
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      attribution:'© OpenStreetMap',maxZoom:17
-    }).addTo(map);
-    var pts=[];
-    L.marker([42.570,-0.550]).addTo(map).bindPopup('<b>Casa · Jaca</b>');
-    pts.push([42.570,-0.550]);
-    cards.forEach(function(c){
-      var pd=planData[c.id];if(!pd)return;
-      var title=c.querySelector('h3').textContent;
-      var chip=c.querySelector('.chip');
-      var mk=L.marker(pd.c).addTo(map);
-      mk.bindPopup('<b>'+title+'</b><br>'+(chip?chip.textContent+'<br>':'')+'<a href="#'+c.id+'">Ver ficha ↓</a>');
-      pts.push(pd.c);
+  /* ---------- mapas (uno por temporada) ---------- */
+  function setupMap(detailsId,mapId){
+    var det=document.getElementById(detailsId);if(!det)return;
+    var done=false;
+    det.addEventListener('toggle',function(){
+      if(!det.open||done||typeof L==='undefined')return;
+      done=true;
+      var sec=det.closest('section');
+      var map=L.map(mapId,{scrollWheelZoom:false});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+        attribution:'© OpenStreetMap',maxZoom:17
+      }).addTo(map);
+      var pts=[[42.570,-0.550]];
+      L.marker([42.570,-0.550]).addTo(map).bindPopup('<b>Casa · Jaca</b>');
+      Array.prototype.forEach.call(sec.querySelectorAll('.card[data-ages]'),function(c){
+        var pd=planData[c.id];if(!pd)return;
+        var title=c.querySelector('h3').textContent;
+        var chip=c.querySelector('.chip');
+        L.marker(pd.c).addTo(map).bindPopup('<b>'+title+'</b><br>'+(chip?chip.textContent+'<br>':'')+'<a href="#'+c.id+'">Ver ficha ↓</a>');
+        pts.push(pd.c);
+      });
+      map.fitBounds(pts,{padding:[24,24]});
     });
-    map.fitBounds(pts,{padding:[24,24]});
-  });
+  }
+  setupMap('mapbox','map');
+  setupMap('mapbox-inv','map-inv');
 
   /* ---------- PWA ---------- */
   if('serviceWorker' in navigator && location.protocol==='https:'){
